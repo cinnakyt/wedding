@@ -61,6 +61,22 @@ section[id] { scroll-margin-top:86px; }
 }
 .pill:hover { background:var(--accent); color:#fff; }
 .pill:disabled { opacity:.65; cursor:wait; }
+.invitation-open {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  letter-spacing:.07em; background:#fff8f8;
+  box-shadow:0 0 0 4px #f7a5a536,0 0 28px #f7a5a586, var(--shadow);
+}
+.invitation-open svg { width:18px; height:18px; }
+@media (prefers-reduced-motion:no-preference) {
+  .invitation-open { animation:invitation-glow 2.4s ease-in-out infinite; }
+  .invitation-open svg { animation:invitation-arrow 2.4s ease-in-out infinite; }
+}
+@keyframes invitation-glow {
+  50% { box-shadow:0 0 0 8px #f7a5a524,0 0 35px #f7a5a5ad,var(--shadow); }
+}
+@keyframes invitation-arrow {
+  50% { transform:translateX(4px); }
+}
 .hero { min-height:100svh; padding:100px 16px 40px; }
 .hero-inner { width:min(100%,760px); }
 .media {
@@ -122,8 +138,6 @@ section[id] { scroll-margin-top:86px; }
 .signoff-date { display:block; margin-top:8px; color:var(--accent); font:700 1.24rem/1.3 var(--serif); letter-spacing:.13em; }
 .card { border:1px solid #fff; border-radius:15px; padding:clamp(13px,4vw,27px); background:#fffdfb; box-shadow:var(--shadow); }
 .event-time { color:var(--accent); font:600 1.3rem/1 var(--serif); }
-summary { cursor:pointer; }
-details[open] summary { margin-bottom:9px; }
 .field label,.field-title { display:block; margin-bottom:5px; font-weight:700; font-size:.94rem; }
 .field :is(input,select,textarea) {
   width:100%; min-height:45px; padding:8px 10px; border:1px solid var(--line);
@@ -158,7 +172,12 @@ details[open] summary { margin-bottom:9px; }
     <p class="names" lang="en"><span>Wen Hui</span><span class="amp">&amp;</span><span>Cinna</span></p>
     <p class="cn-names">炆輝 &amp; 翊庭</p>
     <div class="ornament" aria-hidden="true"><span></span></div>
-    <button id="open" class="pill" type="button" lang="en">OPEN INVITATION</button>
+    <button id="open" class="pill invitation-open" type="button" lang="en">
+      <span>OPEN INVITATION</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h15m-6-6 6 6-6 6"/>
+      </svg>
+    </button>
   </div>
 </div>
 <div id="invitation">
@@ -166,9 +185,9 @@ details[open] summary { margin-bottom:9px; }
     <nav class="nav mx-auto flex items-center justify-between gap-2" aria-label="主要導覽">
       <a class="brand flex shrink-0 items-center gap-1" href="#top" aria-label="炆輝與翊庭，回首頁">
         <img class="logo shrink-0" alt="" width="66" height="64"
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cellipse cx='36' cy='36' rx='28' ry='32' fill='%23fff2ef' stroke='%23f7a5a5'/%3E%3Ctext x='36' y='42' text-anchor='middle' font-family='Georgia' font-size='17' fill='%235d688a'%3EW%26amp%3BC%3C/text%3E%3C/svg%3E"
+          src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2072%2072%22%3E%3Cpath%20d%3D%22M36%2064C27%2058%206%2045%206%2026%206%208%2028%204%2036%2020%2044%204%2066%208%2066%2026%2066%2045%2045%2058%2036%2064Z%22%20fill%3D%22%23fff2ef%22%20stroke%3D%22%23e58f97%22%20stroke-width%3D%221.6%22%2F%3E%3Ctext%20x%3D%2236%22%20y%3D%2234%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2217%22%20fill%3D%22%235d688a%22%3EH%26amp%3BC%3C%2Ftext%3E%3C%2Fsvg%3E"
           onerror="this.hidden=true; this.nextElementSibling.hidden=false">
-        <span class="tag shrink-0" hidden>W&amp;C</span><span class="truncate text-sm">炆輝 × 翊庭</span>
+        <span class="tag shrink-0" hidden>H&amp;C</span><span class="truncate text-sm">炆輝 × 翊庭</span>
       </a>
       <div class="nav-links flex shrink-0 items-center whitespace-nowrap">
         <a href="#wedding-date">婚禮日期</a><a href="#details">婚禮詳情</a><a href="#rsvp">出席回函</a>
@@ -181,8 +200,7 @@ details[open] summary { margin-bottom:9px; }
       <div class="hero-inner">
         <div class="media">
           <div class="player">
-            <!-- 有原始 MP4 時可設定 data-src，開場時會以靜音模式播放。 -->
-            <video id="mp4" data-src="" aria-label="婚紗影片" controls muted playsinline hidden></video>
+            <video id="mp4" data-src="./wedding.mp4" aria-label="婚紗影片" controls muted playsinline hidden></video>
             <iframe id="canva" title="炆輝與翊庭的婚紗影片"
               data-src="https://www.canva.com/design/DAHcTa6E9Wg/lCh4AgASoIzs09Wfs6WZSA/watch?embed"
               allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
@@ -234,17 +252,19 @@ details[open] summary { margin-bottom:9px; }
             <p class="place no-wrap">新竹豐邑喜來登大飯店 3 樓東館宴會廳 1</p>
             <p class="mt-2 flex flex-wrap gap-x-5">
               <span><time class="event-time" datetime="18:00">18:00</time> 入場</span>
-              <span><time class="event-time" datetime="18:30">18:30</time> 典禮開始</span>
+              <span><time class="event-time" datetime="18:30">18:30</time> 準時開席</span>
             </p>
           </article>
-          <details class="card">
-            <summary class="font-bold">交通指引 <span class="tag" lang="en">DIRECTIONS</span></summary>
+          <article class="card" aria-labelledby="directions-title">
+            <p class="tag" lang="en">DIRECTIONS</p>
+            <h3 id="directions-title" class="mt-1 text-lg font-bold">交通指引</h3>
             <a class="no-wrap underline underline-offset-4" href="https://www.google.com/search?kgmid=%2Fg%2F11bc6pjw8x" target="_blank" rel="noopener noreferrer">高鐵新竹站</a>
             <ul class="mt-1 list-disc pl-5">
               <li>計程車車程約 5 分鐘。</li>
               <li>公車可搭乘 <span class="no-wrap">5900 路線</span>至<span class="no-wrap">「喜來登飯店」站</span>（約 8 分鐘），或搭乘<span class="no-wrap">快捷 5 號</span>等行經附近路線。</li>
+              <li>若自行開車前往，飯店有附停車位。</li>
             </ul>
-          </details>
+          </article>
         </div>
       </section>
     </div>
@@ -269,7 +289,8 @@ details[open] summary { margin-bottom:9px; }
           </div>
           <div class="field">
             <label for="ceremony">儀式人數 <span class="tag" lang="en">CEREMONY GUESTS</span></label>
-            <input id="ceremony" name="entry.1150837914" type="number" min="0" step="1" inputmode="numeric" required>
+            <input id="ceremony" name="entry.1150837914" type="number" min="0" step="1" inputmode="numeric" aria-describedby="ceremony-hint" required>
+            <p id="ceremony-hint" class="meal-hint">戶外證婚儀式，自由參加喔！</p>
           </div>
           <div class="field">
             <label for="dinner">喜宴人數 <span class="tag" lang="en">DINNER GUESTS</span></label>
@@ -519,6 +540,7 @@ function startVideo() {
   canva.hidden = true;
   mp4.hidden = false;
   mp4.addEventListener("error", loadCanva, { once:true });
+  mp4.muted = true;
   mp4.src = mp4.dataset.src;
   mp4.play().catch(() => {});
 }
@@ -528,11 +550,11 @@ document.body.classList.add("locked");
 open.focus({ preventScroll:true });
 open.addEventListener("click", () => {
   if (WebAudio) void toggleMusic();
-  startVideo();
   function reveal() {
     welcome.hidden = true;
     invitation.inert = false;
     document.body.classList.remove("locked");
+    startVideo();
     get("main").focus({ preventScroll:true });
   }
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) {
