@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff2ef">
+<title>Wen Hui &amp; Cinna｜婚禮邀請函</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&amp;family=Noto+Serif+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+:root {
+  --blush:#fff2ef; --pink:#f7a5a5;
+  --ink:#4a4a4a; --accent:#5d688a; --line:#ebd5d3;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --shadow:0 14px 40px #734c4012,0 2px 9px #734c400b;
+}
+[hidden] { display:none!important; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:var(--blush); font:500 1rem/1.8 "Noto Serif TC",serif; }
+body.locked { overflow:hidden; overscroll-behavior:none; }
+button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+section[id] { scroll-margin-top:86px; }
+.no-wrap { white-space:nowrap; }
+.place { display:block; overflow-x:auto; font-size:clamp(.77rem,3.4vw,1rem); }
+.glass { background:#fffaf8dc; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:1px solid #f0ddd6; }
+.nav { width:min(1120px,calc(100% - 24px)); min-height:72px; }
+.nav a { text-decoration:none; }
+.nav-links { gap:clamp(.45rem,2.7vw,1.7rem); font-size:clamp(.76rem,2.7vw,.9rem); }
+.brand { flex:1 0 0%; min-width:0; }
+.logo { width:clamp(44px,12vw,66px); height:64px; object-fit:contain; }
+.surface {
+  background:radial-gradient(ellipse at 50% 30%,#fff 0%,#ffffffa0 36%,transparent 72%),
+             linear-gradient(145deg,var(--blush),#fff9f8 52%,#f7a5a54d);
+}
+.welcome { z-index:30; overflow:auto; transition:opacity .8s ease; }
+.welcome.leaving { opacity:0; }
+.welcome-inner { width:min(620px,100%); padding:clamp(32px,8vh,72px) 10px; }
+.arch {
+  position:relative; isolation:isolate;
+}
+.arch::before {
+  content:""; position:absolute; z-index:-1; inset:0 3%; pointer-events:none;
+  border:1px solid #f7a5a5ad; border-bottom:0; border-radius:50% 50% 0 0;
+  mask-image:linear-gradient(#000 48%,transparent);
+}
+.tag { color:var(--accent); font:600 .98rem/1.25 var(--serif); letter-spacing:.17em; }
+.greeting { color:var(--accent); font:italic 500 clamp(1.45rem,5vw,2.1rem)/1.25 var(--serif); }
+.names { margin:.17em 0; font:500 clamp(3.2rem,9vw,6.6rem)/.83 var(--serif); letter-spacing:-.05em; }
+.names span { display:block; }
+.names .amp { color:var(--accent); font-size:.62em; font-style:italic; line-height:1; }
+.cn-names { letter-spacing:.18em; }
+.ornament { display:flex; align-items:center; justify-content:center; gap:12px; margin:18px 0 22px; }
+.ornament::before,.ornament::after { content:""; width:44px; height:1px; background:var(--pink); }
+.ornament span { width:5px; height:5px; background:var(--pink); transform:rotate(45deg); }
+.pill {
+  padding:10px 23px; min-height:47px; border:1px solid var(--accent); border-radius:999px;
+  background:#fff9f7; color:var(--accent); box-shadow:var(--shadow);
+}
+.pill:hover { background:var(--accent); color:#fff; }
+.pill:disabled { opacity:.65; cursor:wait; }
+.hero { min-height:100svh; padding:100px 16px 40px; }
+.hero-inner { width:min(100%,760px); }
+.media {
+  width:min(100%,340px,max(224px,38svh)); margin:0 auto 20px; padding:6px;
+  border:1px solid #fff; border-radius:18px; background:#fff; box-shadow:var(--shadow);
+}
+.player { position:relative; aspect-ratio:1; overflow:hidden; border-radius:12px; background:var(--blush); }
+.player iframe,.player video { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:contain; }
+.date { margin:.25em 0; font:600 1.55rem/1.2 var(--serif); letter-spacing:.09em; }
+.section { width:min(760px,calc(100% - 28px)); margin:auto; padding:clamp(54px,9vw,92px) 0; }
+.title { margin:7px 0 22px; font-size:clamp(1.55rem,5.6vw,2.35rem); font-weight:600; letter-spacing:.1em; }
+.wedding-date { background:#faf7f4; }
+.wedding-date-inner { width:min(1064px,calc(100% - 32px)); margin:auto; padding:clamp(44px,6.5vw,86px) 0; }
+.wedding-date-title { margin:12px 0 0; font-size:clamp(2rem,5vw,3.5rem); font-weight:700; letter-spacing:.09em; }
+.wedding-date-copy {
+  max-width:34em; margin:clamp(18px,4vw,42px) auto 0;
+  color:#6f605a; font-size:clamp(1rem,2vw,1.38rem); line-height:1.9;
+}
+.countdown-label { margin:clamp(29px,4.7vw,62px) 0 16px; }
+.countdown {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(6px,2vw,24px);
+}
+.time-card {
+  display:flex; align-items:center; justify-content:center; gap:clamp(4px,1.2vw,16px);
+  min-width:0; min-height:clamp(67px,12.5vw,165px);
+  border:1px solid #fff; border-radius:clamp(12px,2vw,23px);
+  background:linear-gradient(135deg,#fffdfb,#fffaf7); box-shadow:var(--shadow);
+}
+.time-digits {
+  color:var(--ink); font:600 clamp(1.5rem,7vw,6rem)/1 var(--serif); letter-spacing:-.04em;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.time-digits[data-long] { font-size:clamp(1rem,5.2vw,4rem); }
+.time-unit {
+  padding-left:clamp(4px,1.2vw,16px); border-left:1px solid var(--pink);
+  color:var(--accent); font-size:clamp(.76rem,1.8vw,1.3rem); white-space:nowrap;
+}
+.wedding-date-caption { margin:20px 0 0; color:#6f605a; font-size:clamp(.95rem,1.8vw,1.16rem); }
+.rsvp-dialog {
+  position:fixed; inset:0; margin:auto; width:min(calc(100% - 32px),450px);
+  max-height:calc(100% - 32px); overflow:auto; padding:clamp(24px,7vw,42px);
+  border:1px solid #fff; border-radius:24px; text-align:center;
+  background:linear-gradient(150deg,#fff,var(--blush)); color:var(--ink);
+  box-shadow:0 24px 72px #5b405346;
+}
+.rsvp-dialog::backdrop { background:#34354866; backdrop-filter:blur(5px); }
+.rsvp-dialog[open] { animation:rsvp-appear .25s ease-out both; }
+.rsvp-dialog-title { margin:7px 0 10px; color:var(--accent); font-size:clamp(1.6rem,5vw,2rem); font-weight:700; }
+.rsvp-dialog-close { margin-top:21px; }
+@keyframes rsvp-appear {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rsvp-dialog[open] { animation:none; }
+}
+.signoff-names { color:var(--accent); font:italic 700 clamp(2rem,6vw,3rem)/1.15 var(--serif); }
+.signoff-date { display:block; margin-top:8px; color:var(--accent); font:700 1.24rem/1.3 var(--serif); letter-spacing:.13em; }
+.card { border:1px solid #fff; border-radius:15px; padding:clamp(13px,4vw,27px); background:#fffdfb; box-shadow:var(--shadow); }
+.event-time { color:var(--accent); font:600 1.3rem/1 var(--serif); }
+summary { cursor:pointer; }
+details[open] summary { margin-bottom:9px; }
+.field label,.field-title { display:block; margin-bottom:5px; font-weight:700; font-size:.94rem; }
+.field :is(input,select,textarea) {
+  width:100%; min-height:45px; padding:8px 10px; border:1px solid var(--line);
+  border-radius:8px; background:#fffaf8; color:var(--ink); font-size:1rem;
+}
+.field textarea { resize:vertical; vertical-align:top; }
+.rsvp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 16px; }
+.full { grid-column:1/-1; }
+.meal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.meal-hint,.form-error { margin-top:6px; font-size:.875rem; }
+.form-error { color:#983e40; }
+.room-prices { margin:12px 0; padding:12px 14px; background:var(--blush); border:1px solid var(--line); border-radius:10px; }
+.room-prices dt { font-weight:700; }
+.room-prices dd { margin:0; text-align:right; white-space:nowrap; }
+.music { right:max(14px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); width:48px; height:48px; padding:0; }
+.music[aria-pressed="true"] { background:var(--accent); color:#fff; }
+.music svg { width:18px; fill:currentColor; }
+@media (max-width:540px) {
+  .rsvp-grid { grid-template-columns:1fr; }
+  .meal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .welcome { transition:none; }
+}
+</style>
+</head>
+<body>
+<div id="welcome" class="welcome surface fixed inset-0 grid place-items-center p-5 text-center" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+  <div class="welcome-inner arch">
+    <p id="welcome-title" class="greeting" lang="en">Welcome to Our Wedding</p>
+    <p class="names" lang="en"><span>Wen Hui</span><span class="amp">&amp;</span><span>Cinna</span></p>
+    <p class="cn-names">炆輝 &amp; 翊庭</p>
+    <div class="ornament" aria-hidden="true"><span></span></div>
+    <button id="open" class="pill" type="button" lang="en">OPEN INVITATION</button>
+  </div>
+</div>
+<div id="invitation">
+  <header class="glass fixed inset-x-0 top-0 z-20">
+    <nav class="nav mx-auto flex items-center justify-between gap-2" aria-label="主要導覽">
+      <a class="brand flex shrink-0 items-center gap-1" href="#top" aria-label="炆輝與翊庭，回首頁">
+        <img class="logo shrink-0" alt="" width="66" height="64"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cellipse cx='36' cy='36' rx='28' ry='32' fill='%23fff2ef' stroke='%23f7a5a5'/%3E%3Ctext x='36' y='42' text-anchor='middle' font-family='Georgia' font-size='17' fill='%235d688a'%3EW%26amp%3BC%3C/text%3E%3C/svg%3E"
+          onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+        <span class="tag shrink-0" hidden>W&amp;C</span><span class="truncate text-sm">炆輝 × 翊庭</span>
+      </a>
+      <div class="nav-links flex shrink-0 items-center whitespace-nowrap">
+        <a href="#wedding-date">婚禮日期</a><a href="#details">婚禮詳情</a><a href="#rsvp">出席回函</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero surface grid place-items-center text-center" aria-labelledby="couple">
+      <div class="hero-inner">
+        <div class="media">
+          <div class="player">
+            <!-- 有原始 MP4 時可設定 data-src，開場時會以靜音模式播放。 -->
+            <video id="mp4" data-src="" aria-label="婚紗影片" controls muted playsinline hidden></video>
+            <iframe id="canva" title="炆輝與翊庭的婚紗影片"
+              data-src="https://www.canva.com/design/DAHcTa6E9Wg/lCh4AgASoIzs09Wfs6WZSA/watch?embed"
+              allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+        <p class="greeting" lang="en">Welcome to Our Wedding</p>
+        <h1 class="names" id="couple" lang="en"><span>Wen Hui</span><span class="amp">&amp;</span><span>Cinna</span></h1>
+        <p class="cn-names">炆輝 &amp; 翊庭</p>
+        <p class="date" lang="en"><time datetime="2027-04-17">17 APRIL 2027</time></p>
+        <p class="no-wrap">新竹豐邑喜來登大飯店</p>
+      </div>
+    </section>
+
+    <section id="wedding-date" class="wedding-date text-center" aria-labelledby="wedding-date-title">
+      <div class="wedding-date-inner">
+        <p class="tag" lang="en">SAVE THE DATE</p>
+        <h2 id="wedding-date-title" class="wedding-date-title">婚禮日期</h2>
+        <p class="wedding-date-copy">2027 年 4 月 17 日，我們要結婚了。誠摯邀請你來見證我們的婚禮，也期待和你一起度過這個特別的日子。</p>
+        <p id="countdown-label" class="tag countdown-label" lang="en">THE WEDDING COUNTDOWN</p>
+        <div class="countdown" role="group" aria-labelledby="countdown-label">
+          <div class="time-card"><span class="time-digits" data-seconds="86400">–</span><span class="time-unit">天</span></div>
+          <div class="time-card"><span class="time-digits" data-seconds="3600">–</span><span class="time-unit">時</span></div>
+          <div class="time-card"><span class="time-digits" data-seconds="60">–</span><span class="time-unit">分</span></div>
+          <div class="time-card"><span class="time-digits" data-seconds="1">–</span><span class="time-unit">秒</span></div>
+        </div>
+        <p class="wedding-date-caption"><time id="wedding-time" datetime="2027-04-17T18:00:00+08:00">2027 年 4 月 17 日（六）</time></p>
+      </div>
+    </section>
+
+    <div class="surface">
+      <section id="details" class="section">
+        <div class="text-center"><p class="tag" lang="en">THE WEDDING DETAILS</p><h2 class="title">婚禮詳情</h2></div>
+        <div class="mx-auto grid max-w-[650px] gap-4">
+          <article class="card">
+            <p class="tag" lang="en">VENUE</p><h3 class="no-wrap mt-1 text-lg font-bold">新竹豐邑喜來登大飯店</h3>
+            <address class="place no-wrap not-italic">新竹縣竹北市光明六路東一段 265 號</address>
+            <a class="mt-2 inline-block underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&amp;query=新竹豐邑喜來登大飯店" target="_blank" rel="noopener noreferrer">開啟地圖</a>
+          </article>
+          <article class="card">
+            <p class="tag" lang="en">CEREMONY</p><h3 class="mt-1 text-lg font-bold">婚禮儀式</h3>
+            <p class="place no-wrap">新竹豐邑喜來登大飯店 5 樓空中花園</p>
+            <p class="mt-2 flex flex-wrap gap-x-5">
+              <span><time class="event-time" datetime="14:00">14:00</time> 入場</span>
+              <span><time class="event-time" datetime="14:30">14:30</time> 典禮開始</span>
+            </p>
+          </article>
+          <article class="card">
+            <p class="tag" lang="en">DINNER RECEPTION</p><h3 class="mt-1 text-lg font-bold">婚禮晚宴</h3>
+            <p class="place no-wrap">新竹豐邑喜來登大飯店 3 樓東館宴會廳 1</p>
+            <p class="mt-2 flex flex-wrap gap-x-5">
+              <span><time class="event-time" datetime="18:00">18:00</time> 入場</span>
+              <span><time class="event-time" datetime="18:30">18:30</time> 典禮開始</span>
+            </p>
+          </article>
+          <details class="card">
+            <summary class="font-bold">交通指引 <span class="tag" lang="en">DIRECTIONS</span></summary>
+            <a class="no-wrap underline underline-offset-4" href="https://www.google.com/search?kgmid=%2Fg%2F11bc6pjw8x" target="_blank" rel="noopener noreferrer">高鐵新竹站</a>
+            <ul class="mt-1 list-disc pl-5">
+              <li>計程車車程約 5 分鐘。</li>
+              <li>公車可搭乘 <span class="no-wrap">5900 路線</span>至<span class="no-wrap">「喜來登飯店」站</span>（約 8 分鐘），或搭乘<span class="no-wrap">快捷 5 號</span>等行經附近路線。</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section id="rsvp" class="section">
+      <div class="text-center">
+        <p class="tag" lang="en">KINDLY REPLY</p><h2 class="title">出席回函</h2>
+        <p class="mb-6">請填寫各場次的出席人數，若無法出席，請填 0。</p>
+      </div>
+      <form id="rsvp-form" class="card mx-auto max-w-[680px]" method="post" target="rsvp-response" accept-charset="UTF-8"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSfGcm98p7xCLiBZ2mpETt1u6eSkYY1kt_iG9CNu4dzy1HSVvA/formResponse">
+        <div class="rsvp-grid">
+          <div class="field">
+            <label for="guest">姓名 <span class="tag" lang="en">NAME</span></label>
+            <input id="guest" name="entry.1858605638" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="relationship">與新人關係 <span class="tag" lang="en">RELATIONSHIP</span></label>
+            <select id="relationship" name="entry.448256734" required>
+              <option value="" disabled selected>請選擇</option><option>男方親友</option><option>女方親友</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ceremony">儀式人數 <span class="tag" lang="en">CEREMONY GUESTS</span></label>
+            <input id="ceremony" name="entry.1150837914" type="number" min="0" step="1" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="dinner">喜宴人數 <span class="tag" lang="en">DINNER GUESTS</span></label>
+            <input id="dinner" name="entry.457533390" type="number" min="0" step="1" inputmode="numeric" required>
+          </div>
+
+          <fieldset id="meals" class="full min-w-0 border-0 p-0" aria-label="餐點與兒童椅" hidden disabled>
+            <div class="meal-grid">
+              <div class="field">
+                <label for="regular">葷食人數 <span class="tag block" lang="en">REGULAR</span></label>
+                <input id="regular" name="entry.1774339782" aria-describedby="meal-hint meal-error" required type="number" min="0" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="vegetarian">素食人數 <span class="tag block" lang="en">VEGETARIAN</span></label>
+                <input id="vegetarian" name="entry.997690381" aria-describedby="meal-hint meal-error" required type="number" min="0" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="chairs">兒童椅人數 <span class="tag block" lang="en">HIGH CHAIRS</span></label>
+                <input id="chairs" name="entry.1547877631" required type="number" min="0" step="1" inputmode="numeric">
+              </div>
+            </div>
+            <p id="meal-hint" class="meal-hint">葷食與素食合計須等於喜宴人數，無需求請填 0。</p>
+            <p id="meal-error" class="form-error" role="status" hidden></p>
+          </fieldset>
+
+          <fieldset class="full min-w-0 border-0 p-0">
+            <legend class="field-title">喜帖需求 <span class="tag" lang="en">INVITATION PREFERENCE</span></legend>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <label><input type="checkbox" name="entry.1230546245" value="要，請給我電子喜帖"> 要，請給我電子喜帖</label>
+              <label><input type="checkbox" name="entry.1230546245" value="要，請給我紙本喜帖"> 要，請給我紙本喜帖</label>
+              <label><input type="checkbox" name="entry.1230546245" value="不用，已清楚婚禮資訊"> 不用，已清楚婚禮資訊</label>
+            </div>
+          </fieldset>
+
+          <div class="field full">
+            <label for="lodging">住宿需求 <span class="tag" lang="en">ACCOMMODATION</span></label>
+            <div id="room-info" class="room-prices text-sm">
+              <p>可協助代訂 2027 年 4 月 17 日（六）<span class="no-wrap">新竹喜來登</span>一晚。以下為每房房價，均含早餐。</p>
+              <dl class="mt-2 grid grid-cols-[1fr_auto] gap-x-4">
+                <dt>雙人房</dt><dd>NT$6,500</dd>
+                <dt>三人房</dt><dd>NT$8,370</dd>
+                <dt>四人房</dt><dd>NT$9,099</dd>
+              </dl>
+              <p class="mt-2">三人房為雙人房加一床，加床位置在床尾。</p>
+              <p>如有需求，請註明所需房型及間數。</p>
+            </div>
+            <textarea id="lodging" name="entry.1292781232" rows="2" aria-describedby="room-info"></textarea>
+          </div>
+          <div class="field full">
+            <label for="wishes">留言祝福 <span class="tag" lang="en">WELL WISHES</span></label>
+            <textarea id="wishes" name="entry.1978608316" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="mt-6 text-center"><button id="submit" class="pill" type="submit">送出回函</button></div>
+      </form>
+      <iframe id="rsvp-response" name="rsvp-response" title="回函提交" hidden></iframe>
+      <dialog id="rsvp-thanks" class="rsvp-dialog" aria-labelledby="rsvp-thanks-title" aria-describedby="rsvp-thanks-copy">
+        <p class="tag" lang="en">THANK YOU</p>
+        <h2 id="rsvp-thanks-title" class="rsvp-dialog-title">謝謝您的回覆</h2>
+        <p id="rsvp-thanks-copy">感謝您撥空填寫回函，也謝謝您和我們分享這份喜悅。</p>
+        <form method="dialog" class="rsvp-dialog-close">
+          <button class="pill" type="submit" autofocus>關閉</button>
+        </form>
+      </dialog>
+    </section>
+  </main>
+
+  <footer class="surface px-4 py-10 text-center">
+    <p class="signoff-names" lang="en"><strong><em>Wen Hui &amp; Cinna</em></strong></p>
+    <time class="signoff-date" datetime="2027-04-17">2027.04.17</time>
+  </footer>
+  <button id="music" class="music pill fixed z-20 grid place-items-center" type="button" aria-label="播放背景音樂" aria-pressed="false" hidden>
+    <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg>
+    <svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+  </button>
+</div>
+
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+
+const weddingTime = Date.parse(get("wedding-time").dateTime);
+const counters = [...document.querySelectorAll(".countdown [data-seconds]")];
+
+function updateCountdown() {
+  let remaining = Math.max(0, Math.ceil((weddingTime - Date.now()) / 1000));
+  for (const counter of counters) {
+    const unit = Number(counter.dataset.seconds);
+    const digits = String(Math.floor(remaining / unit)).padStart(2, "0");
+    if (counter.textContent !== digits) {
+      counter.textContent = digits;
+      counter.toggleAttribute("data-long", digits.length > 3);
+    }
+    remaining %= unit;
+  }
+  if (Date.now() >= weddingTime) clearInterval(countdownTimer);
+}
+
+const countdownTimer = setInterval(updateCountdown, 250);
+updateCountdown();
+
+const form = get("rsvp-form");
+const dinner = get("dinner");
+const meals = get("meals");
+const regular = get("regular");
+const vegetarian = get("vegetarian");
+const chairs = get("chairs");
+const mealError = get("meal-error");
+const submit = get("submit");
+let pending = false;
+let timeout;
+
+function validateMeals() {
+  vegetarian.setCustomValidity("");
+  const mismatch = !meals.disabled && regular.validity.valid && vegetarian.validity.valid &&
+    regular.valueAsNumber + vegetarian.valueAsNumber !== dinner.valueAsNumber;
+  const text = mismatch ? "葷食與素食人數合計須等於喜宴人數。" : "";
+  vegetarian.setCustomValidity(text);
+  mealError.textContent = text;
+  mealError.hidden = !mismatch;
+}
+function syncMealOptions() {
+  const guests = dinner.valueAsNumber;
+  const attending = dinner.validity.valid && Number.isSafeInteger(guests) && guests > 0;
+  meals.hidden = !attending;
+  meals.disabled = !attending;
+
+  for (const count of [regular, vegetarian, chairs]) {
+    if (attending) count.max = String(guests);
+    else count.removeAttribute("max");
+  }
+  validateMeals();
+}
+dinner.addEventListener("input", syncMealOptions);
+regular.addEventListener("input", validateMeals);
+vegetarian.addEventListener("input", validateMeals);
+window.addEventListener("pageshow", syncMealOptions);
+syncMealOptions();
+
+function unlockSubmit() {
+  clearTimeout(timeout);
+  pending = false;
+  submit.disabled = false;
+  submit.textContent = "送出回函";
+}
+form.addEventListener("submit", event => {
+  syncMealOptions();
+  if (pending || !form.reportValidity()) {
+    event.preventDefault();
+    return;
+  }
+  pending = true;
+  submit.disabled = true;
+  submit.textContent = "傳送中…";
+  timeout = setTimeout(unlockSubmit, 18000);
+});
+const responseFrame = get("rsvp-response");
+const thanksDialog = get("rsvp-thanks");
+responseFrame.addEventListener("load", () => {
+  if (!pending) return;
+  try {
+    if (responseFrame.contentWindow.location.href === "about:blank") return;
+  } catch (error) {
+    if (error.name !== "SecurityError") throw error;
+  }
+  unlockSubmit();
+  // load 表示 iframe 導航結束，無法讀取跨網域的 Google 收錄結果。
+  if (!thanksDialog.open) thanksDialog.showModal();
+});
+
+const music = get("music");
+const WebAudio = window.AudioContext || window.webkitAudioContext;
+let audio;
+let source;
+function musicLoop(context) {
+  const notes = [48,55,60,64,67,64,60,55,45,52,57,60,64,60,57,52,
+                 41,48,53,57,60,57,53,48,43,50,55,59,62,59,55,50];
+  const rate = context.sampleRate;
+  const step = Math.round(rate * .48);
+  const buffer = context.createBuffer(1, step * notes.length, rate);
+  const samples = buffer.getChannelData(0);
+  notes.forEach((note, index) => {
+    const omega = 2 * Math.PI * 440 * 2 ** ((note - 69) / 12);
+    for (let i = 0; i < rate * 1.3; i++) {
+      const time = i / rate;
+      const envelope = Math.min(time / .018, 1) * Math.exp(-4 * time);
+      samples[(step * index + i) % samples.length] += .075 * envelope *
+        (Math.sin(omega * time) + .17 * Math.sin(2 * omega * time));
+    }
+  });
+  return buffer;
+}
+function syncMusicButton() {
+  const playing = Boolean(source) && audio.state === "running";
+  const label = playing ? "暫停背景音樂" : "播放背景音樂";
+  music.setAttribute("aria-label", label);
+  music.setAttribute("aria-pressed", String(playing));
+  get("play-icon").hidden = playing;
+  get("pause-icon").hidden = !playing;
+}
+async function toggleMusic() {
+  music.disabled = true;
+  try {
+    if (!audio) {
+      audio = new WebAudio();
+      audio.addEventListener("statechange", syncMusicButton);
+    }
+    if (source && audio.state === "running") {
+      await audio.suspend();
+    } else {
+      await audio.resume();
+      if (!source) {
+        source = audio.createBufferSource();
+        source.buffer = musicLoop(audio);
+        source.loop = true;
+        source.connect(audio.destination);
+        source.start();
+      }
+    }
+  } catch {
+    // 瀏覽器暫時無法啟動音訊時，仍可再次按音樂鍵。
+  } finally {
+    syncMusicButton();
+    music.disabled = false;
+  }
+}
+if (WebAudio) {
+  music.hidden = false;
+  music.addEventListener("click", toggleMusic);
+}
+
+const welcome = get("welcome");
+const invitation = get("invitation");
+const open = get("open");
+const mp4 = get("mp4");
+const canva = get("canva");
+function loadCanva() {
+  mp4.hidden = true;
+  canva.hidden = false;
+  canva.src = canva.dataset.src;
+}
+function startVideo() {
+  if (!mp4.dataset.src) {
+    loadCanva();
+    return;
+  }
+  canva.hidden = true;
+  mp4.hidden = false;
+  mp4.addEventListener("error", loadCanva, { once:true });
+  mp4.src = mp4.dataset.src;
+  mp4.play().catch(() => {});
+}
+welcome.hidden = false;
+invitation.inert = true;
+document.body.classList.add("locked");
+open.focus({ preventScroll:true });
+open.addEventListener("click", () => {
+  if (WebAudio) void toggleMusic();
+  startVideo();
+  function reveal() {
+    welcome.hidden = true;
+    invitation.inert = false;
+    document.body.classList.remove("locked");
+    get("main").focus({ preventScroll:true });
+  }
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    reveal();
+  } else {
+    welcome.classList.add("leaving");
+    setTimeout(reveal, 800);
+  }
+}, { once:true });
+</script>
+</body>
+</html>
